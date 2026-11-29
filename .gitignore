@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Data — full CSVs stay out of git (see data/README.md for download links)
+# Only the 500-row sample is tracked.
+data/*.csv
+!data/steelprobench_sample.csv
+data/*.zip
+data/*.parquet
+
+# Models & large outputs — retrainable, keep tables + plots only
+*.pkl
+*.joblib
+*.h5
+*.pt
+*.pth
+outputs/*.pkl
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local secrets — never commit
+*.pem
+*.key
+.env.*
+! .env.example

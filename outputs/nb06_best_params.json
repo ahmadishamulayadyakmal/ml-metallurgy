@@ -1,0 +1,40 @@
+{
+  "XGBoost": {
+    "n_estimators": 283,
+    "max_depth": 4,
+    "learning_rate": 0.026969628335735185,
+    "subsample": 0.7824279936868144,
+    "colsample_bytree": 0.9140703845572055,
+    "reg_lambda": 0.2508115686045233,
+    "min_child_weight": 6
+  },
+  "LightGBM": {
+    "n_estimators": 382,
+    "num_leaves": 40,
+    "max_depth": 5,
+    "learning_rate": 0.022004527434741072,
+    "subsample": 0.8447411578889518,
+    "colsample_bytree": 0.6557975442608167,
+    "reg_lambda": 0.3839629299804172,
+    "min_child_weight": 8
+  },
+  "CatBoost": {
+    "iterations": 350,
+    "depth": 8,
+    "learning_rate": 0.07259248719561363,
+    "l2_leaf_reg": 3.968793330444372
+  },
+  "HistGB": {
+    "max_iter": 273,
+    "max_depth": 4,
+    "learning_rate": 0.04141536110538596,
+    "min_samples_leaf": 27,
+    "l2_regularization": 0.2912291401980419
+  },
+  "Random Forest": {
+    "n_estimators": 450,
+    "max_depth": 11,
+    "min_samples_leaf": 1,
+    "max_features": 0.5917022549267169
+  }
+}

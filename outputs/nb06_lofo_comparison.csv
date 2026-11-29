@@ -1,0 +1,16 @@
+Family,Model,n,R2,RMSE,MAE
+Advanced High-Strength Steels (AHSS),LightGBM (tuned),2860,0.275,290.065,235.275
+Advanced High-Strength Steels (AHSS),XGBoost (tuned),2860,0.235,297.982,243.061
+Advanced High-Strength Steels (AHSS),Random Forest (untuned),2860,0.214,302.176,237.105
+Carbon & Low-alloy Steels,LightGBM (tuned),4462,0.37,312.621,244.131
+Carbon & Low-alloy Steels,XGBoost (tuned),4462,0.348,317.871,248.497
+Carbon & Low-alloy Steels,Random Forest (untuned),4462,0.37,312.65,238.102
+Fe-based alloys without further subdivision,LightGBM (tuned),1916,0.336,336.343,254.86
+Fe-based alloys without further subdivision,XGBoost (tuned),1916,0.336,336.353,256.992
+Fe-based alloys without further subdivision,Random Forest (untuned),1916,0.368,328.083,240.515
+Stainless Steels,LightGBM (tuned),2663,0.164,378.339,281.564
+Stainless Steels,XGBoost (tuned),2663,0.166,378.035,282.876
+Stainless Steels,Random Forest (untuned),2663,0.133,385.464,274.677
+Tool & Special Steels,LightGBM (tuned),407,-0.945,661.636,535.243
+Tool & Special Steels,XGBoost (tuned),407,-0.992,669.61,543.274
+Tool & Special Steels,Random Forest (untuned),407,-0.906,655.058,524.543
