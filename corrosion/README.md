@@ -3,7 +3,7 @@
 Predict the **residual engineering yield strength (MPa)** of corroded
 reinforcing steel bars from corrosion damage and bar properties, using open
 data. A materials/structural-engineering project, and the companion
-to the [ML Metallurgy project](https://github.com/ahmadishamulayadyakmal/ml-metallurgy-portfolio)
+to the [ML Metallurgy project](https://github.com/ahmadishamulayadyakmal/ml-metallurgy)
 (composition → yield strength of new steels). Here the question is the
 opposite end of a structure's life: *how much strength is left after
 corrosion?*

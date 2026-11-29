@@ -27,7 +27,7 @@
 ## Companion project (same evaluation standard)
 
 - ML Metallurgy — Predicting Steel Yield Strength from Composition.
-  `~/workspace/ml-metallurgy-portfolio` (Notebooks 01–06). The honest
+  [ML Metallurgy](https://github.com/ahmadishamulayadyakmal/ml-metallurgy) (Notebooks 01–06). The honest
   evaluation protocol used here (random split vs GroupKFold by source vs
   leave-one-out, SHAP + permutation importance, guard assert on tuned
   hyperparameters) mirrors that project's Notebook 06.
