@@ -1,0 +1,42 @@
+{
+  "best_model": "XGBoost (Optuna, 5 trials)",
+  "features": [
+    "diameter_mm",
+    "mass_loss_pct",
+    "xaver_mm",
+    "area_ratio",
+    "penetration_ratio",
+    "log1p_mass_loss",
+    "exposure_days",
+    "nacl_pct",
+    "icorr",
+    "corroded_length_mm",
+    "gauge_length_mm",
+    "corrosion_method",
+    "specimen_type",
+    "bar_type",
+    "bar_grade_grouped",
+    "cleaning_method"
+  ],
+  "random_split": {
+    "R2": 0.9201938613059341,
+    "RMSE_MPa": 35.732743679650206,
+    "MAE_MPa": 23.22164833646864
+  },
+  "groupkfold_by_study": {
+    "R2": 0.5326429602755167,
+    "RMSE_MPa": 82.75136718627999,
+    "MAE_MPa": 62.37343899389868
+  },
+  "loso": {
+    "R2": 0.5371095768563403,
+    "RMSE_MPa": 82.35498286878999
+  },
+  "top_shap_features": [
+    "num__area_ratio",
+    "num__mass_loss_pct",
+    "num__exposure_days",
+    "cat__bar_grade_grouped_Ks60",
+    "cat__bar_grade_grouped_Other"
+  ]
+}
