@@ -1,0 +1,22 @@
+{
+  "notebook": "06_Tuning_Honest_Evaluation_SHAP.ipynb",
+  "seed": 42,
+  "n_trials": 5,
+  "tuning_folds": 3,
+  "rows": 12308,
+  "best_groupcv_model": "LightGBM",
+  "elapsed_seconds": 1293.5,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.14",
+  "versions": {
+    "pandas": "2.3.3",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "shap": "0.54.1",
+    "optuna": "5.1.0"
+  },
+  "command": "NB06_TRIALS=5 NB06_FOLDS=3 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=mlmet-venv notebooks/06_Tuning_Honest_Evaluation_SHAP.ipynb"
+}
