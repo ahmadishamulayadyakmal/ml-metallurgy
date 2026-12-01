@@ -32,6 +32,9 @@ Thumbs.db
 .vscode/
 .idea/
 
+# CatBoost training metadata
+catboost_info/
+
 # Local secrets — never commit
 *.pem
 *.key

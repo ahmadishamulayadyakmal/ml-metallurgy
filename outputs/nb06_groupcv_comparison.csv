@@ -1,7 +1,7 @@
 Model,GroupCV R2 mean,GroupCV R2 std,GroupCV RMSE mean,GroupCV RMSE std
-XGBoost (tuned),0.369,0.073,322.298,10.086
-LightGBM (tuned),0.374,0.084,320.805,12.207
+XGBoost (tuned),0.37,0.075,322.033,10.279
+LightGBM (tuned),0.373,0.088,320.769,13.191
 CatBoost (tuned),0.373,0.071,321.256,9.086
-HistGB (tuned),0.363,0.084,323.557,11.759
+HistGB (tuned),0.363,0.086,323.514,12.357
 Random Forest (tuned),0.358,0.073,324.988,10.297
 Random Forest (untuned),0.329,0.083,332.197,11.485

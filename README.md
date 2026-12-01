@@ -32,6 +32,12 @@ Full tables: `outputs/nb06_random_split_comparison.csv`,
 `outputs/nb06_groupcv_comparison.csv`, `outputs/nb06_lofo_comparison.csv`.
 Plots: `outputs/nb06_shap_bar.png`, `outputs/nb06_shap_beeswarm.png`.
 
+**Reproduction run (1 Dec 2026):** Notebook 06 was re-executed from a clean
+checkout on CPU with `NB06_TRIALS=5`, `NB06_FOLDS=3`, seed 42, 12,308 rows,
+1,293.5 s. The committed tables and SHAP plots above come from that run;
+the notebook default remains `N_TRIALS=30` for the full search. Exact versions
+are in `outputs/nb06_run_metadata.json`.
+
 ## Data
 
 | Dataset | Rows used | Source |
@@ -44,10 +50,26 @@ SteelProBench is LLM-extracted, so it is noisy: Fe is missing in ~47% of rows
 and processing is free text. Notebook 05 extracts real heat-treatment
 temperatures from the structured JSON: 46.0% of rows have any HT temperature.
 
-The full CSVs (3.3 MB each) are **not** in this repo. Download them from the
-source in `data/README.md` and place them in `data/`, or run with the
-500-row sample in `data/steelprobench_sample.csv` for a smoke test.
-See `docs/STEELPROBENCH_GUIDE.md` for the full data notes.
+The full CSVs (3.3 MB each) are **not** in this repo. Rebuild both from the
+pinned open dataset with:
+
+```bash
+python scripts/prepare_data.py
+```
+
+That downloads `dataset.zip` if missing, mirrors the cleaning in Notebooks 04
+and 05, and writes `data/steelprobench_clean.csv` and
+`data/steelprobench_ht.csv`. Or run with the 500-row sample in
+`data/steelprobench_sample.csv` for a quick check. See `data/README.md` and
+`docs/STEELPROBENCH_GUIDE.md` for sources and decisions.
+
+After `pip install -r requirements.txt`, run Notebook 06 from the repo root:
+
+```bash
+NB06_TRIALS=5 NB06_FOLDS=3 jupyter nbconvert --to notebook --execute --inplace \
+  --ExecutePreprocessor.kernel_name=python3 \
+  notebooks/06_Tuning_Honest_Evaluation_SHAP.ipynb
+```
 
 ## Notebooks — run in order
 
@@ -137,7 +159,7 @@ Optuna hyperparameters — an earlier version silently ignored them.
 
 ## Roadmap
 
-- [x] Notebooks 01–06, verified end-to-end on real data
+- [x] Notebooks 01–06, verified end-to-end on real data (Notebook 06 re-verified 1 Dec 2026, 5-trial smoke run)
 - [x] GPU version for free Kaggle / Colab
 - [x] Notebook 07 — physics features (Ms, Ac3, Pcm, Magpie) + multi-output
       (yield + tensile + elongation) + `confidence_score` filtering — verified
