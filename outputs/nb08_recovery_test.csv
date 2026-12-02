@@ -1,0 +1,6 @@
+family,steel,source,actual_yield_MPa,actual_temper_C,actual_quench,suggested_C,suggested_Mn,suggested_Cr,suggested_Ni,suggested_temper_C,suggested_quench,pred_yield_MPa,yield_spread_MPa,pred_minus_actual_MPa,composition_distance,nn_cap,nn_nearest,joint_pred_tensile_MPa,joint_tensile_miss_MPa
+Advanced High-Strength Steels (AHSS),7Mn–0Nb-620°C,steelprobench,675.0,620.0,,0.171,0.0,0.0,0.47,548.0,water,675.0,6.0,-0.0,3.55,0.63,DP-2 (Advanced High-Strength Steels (AHSS)),,
+Carbon & Low-alloy Steels,AISI 1050 H2,steelprobench,650.0,420.0,,0.08,1.49,0.09,0.0,520.0,oil,649.0,6.0,-1.0,1.85,0.63,MoNbTi-steel route A (Advanced High-Strength Steels (AHSS)),,
+Fe-based alloys without further subdivision,0Cu0Ni-SAT,steelprobench,700.342,500.0,,0.073,1.06,0.73,0.33,667.0,air,704.0,7.0,4.0,2.33,0.63,S960 HSLA steel (Carbon & Low-alloy Steels),,
+Stainless Steels,T780,steelprobench,548.1,780.0,,0.031,11.17,14.63,1.41,545.0,air,549.0,6.0,1.0,2.45,0.63,CR-1000-30-A (Stainless Steels),,
+Carbon & Low-alloy Steels (joint),AISI 1050 H2,steelprobench,650.0,420.0,,0.459,1.04,0.0,0.14,502.0,air,649.0,5.0,-1.0,0.62,0.63,AISI 1045 H2 (Carbon & Low-alloy Steels),942.0,-13.0

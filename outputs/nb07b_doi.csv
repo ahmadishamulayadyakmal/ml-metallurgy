@@ -1,0 +1,6 @@
+Family,distinct_DOI,rows_per_DOI_mean,rows_per_DOI_max,top3_share_pct,top_DOI,top_DOI_rows
+Advanced High-Strength Steels (AHSS),424,6.7,29,2.9,10.1016/j.msea.2014.12.049,29
+Carbon & Low-alloy Steels,684,6.5,43,2.6,10.1016/j.msea.2017.09.088,43
+Fe-based alloys without further subdivision,384,5.0,21,2.8,10.1016/j.matdes.2008.08.042,21
+Stainless Steels,429,6.2,74,5.4,10.1016/j.jnucmat.2010.01.029,74
+Tool & Special Steels,70,5.8,16,11.1,10.1016/j.engfailanal.2018.07.010,16

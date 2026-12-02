@@ -1,0 +1,25 @@
+Setting,Target,Model,R2,RMSE,MAE
+all,yield_strength,Random Forest,0.794,186.141,110.447
+all,tensile_strength,Random Forest,0.847,173.907,105.695
+all,elongation,Random Forest,0.742,9.414,5.248
+all,yield_strength,HistGB,0.723,215.566,149.737
+all,tensile_strength,HistGB,0.788,204.548,145.642
+all,elongation,HistGB,0.697,10.206,6.745
+all,yield_strength,XGBoost,0.789,188.192,122.44
+all,tensile_strength,XGBoost,0.84,177.811,116.271
+all,elongation,XGBoost,0.738,9.498,5.675
+all,yield_strength,LightGBM,0.778,193.118,125.541
+all,tensile_strength,LightGBM,0.829,183.533,119.439
+all,elongation,LightGBM,0.742,9.427,5.635
+conf>=0.5,yield_strength,Random Forest,0.873,146.44,81.834
+conf>=0.5,tensile_strength,Random Forest,0.878,152.17,81.954
+conf>=0.5,elongation,Random Forest,0.85,7.781,4.093
+conf>=0.5,yield_strength,HistGB,0.815,177.062,118.302
+conf>=0.5,tensile_strength,HistGB,0.841,174.042,112.45
+conf>=0.5,elongation,HistGB,0.824,8.425,5.25
+conf>=0.5,yield_strength,XGBoost,0.882,141.566,85.942
+conf>=0.5,tensile_strength,XGBoost,0.888,145.865,82.952
+conf>=0.5,elongation,XGBoost,0.864,7.411,4.105
+conf>=0.5,yield_strength,LightGBM,0.873,146.804,89.372
+conf>=0.5,tensile_strength,LightGBM,0.884,148.735,83.885
+conf>=0.5,elongation,LightGBM,0.868,7.294,4.009

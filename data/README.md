@@ -33,4 +33,5 @@ notebooks without downloading the full data. Results on the sample are
 - `Fe == 0` means *not reported*, not 0% Fe (missing in ~47% of rows).
   See `has_Fe` in Notebook 02 / `src/features.py`.
 - `confidence_score` (mean ≈ 0.51) is the LLM-extraction confidence from
-  SteelProBench — Notebook 07 will test filtering on it.
+  SteelProBench — Notebook 07 tested filtering on it (confidence_score ≥ 0.5)
+  and it did not help honest validation (see Notebook 07).

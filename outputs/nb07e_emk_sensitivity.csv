@@ -1,0 +1,9 @@
+Setting,Target,Model,GroupCV R2 mean,GroupCV R2 std,GroupCV RMSE mean,GroupCV RMSE std
+merged,yield_strength,Random Forest,0.355,0.045,327.199,12.35
+merged,yield_strength,HistGB,0.386,0.034,319.396,9.241
+merged,yield_strength,XGBoost,0.392,0.031,317.921,10.022
+merged,yield_strength,LightGBM,0.383,0.033,319.994,7.638
+merged+EMK,yield_strength,Random Forest,0.352,0.05,328.133,14.474
+merged+EMK,yield_strength,HistGB,0.377,0.019,321.83,7.594
+merged+EMK,yield_strength,XGBoost,0.395,0.032,317.071,7.895
+merged+EMK,yield_strength,LightGBM,0.378,0.029,321.298,5.809

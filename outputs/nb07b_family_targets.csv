@@ -1,0 +1,6 @@
+Family,n,yield_strength_cov,yield_strength_mean,yield_strength_min,yield_strength_max,tensile_strength_cov,tensile_strength_mean,tensile_strength_min,tensile_strength_max,elongation_cov,elongation_mean,elongation_min,elongation_max,yield_out_100_2500,tensile_gt_3000,tensile_lt_200,elong_eq_0,elong_eq_100
+Advanced High-Strength Steels (AHSS),2860,1.0,729.6,123.0,2294.0,0.904,1086.6,248.0,2710.0,0.893,25.3,0.0,100.0,0,0,0,1,1
+Carbon & Low-alloy Steels,4462,1.0,729.4,120.6,2458.0,0.836,917.5,201.7,3820.0,0.75,18.6,0.0,95.0,0,5,0,2,0
+Fe-based alloys without further subdivision,1916,1.0,744.3,122.0,2500.0,0.823,1017.5,200.5,2588.0,0.788,21.9,0.1,100.0,0,0,0,0,1
+Stainless Steels,2663,1.0,656.7,120.0,2460.1,0.827,942.7,214.0,5795.9,0.81,31.6,0.0,99.2,0,4,0,6,0
+Tool & Special Steels,407,1.0,1303.1,213.0,2308.7,0.907,1507.8,641.0,2480.0,0.771,10.1,0.1,45.2,0,0,0,0,0

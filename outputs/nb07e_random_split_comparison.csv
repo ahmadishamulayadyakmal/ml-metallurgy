@@ -1,0 +1,17 @@
+Setting,Target,Model,n_test,R2,RMSE,MAE
+control,yield_strength,Random Forest,2292,0.809,180.453,108.899
+control,yield_strength,HistGB,2292,0.742,209.723,150.847
+control,yield_strength,XGBoost,2292,0.808,180.918,119.815
+control,yield_strength,LightGBM,2292,0.804,183.114,122.18
+control,tensile_strength,Random Forest,1964,0.845,174.061,106.185
+control,tensile_strength,HistGB,1964,0.786,204.2,143.709
+control,tensile_strength,XGBoost,1964,0.846,173.587,114.79
+control,tensile_strength,LightGBM,1964,0.834,179.911,117.306
+merged,yield_strength,Random Forest,2292,0.813,178.561,108.439
+merged,yield_strength,HistGB,2292,0.729,215.193,155.759
+merged,yield_strength,XGBoost,2292,0.801,184.388,124.113
+merged,yield_strength,LightGBM,2292,0.797,186.063,125.47
+merged,tensile_strength,Random Forest,1964,0.845,173.914,106.321
+merged,tensile_strength,HistGB,1964,0.774,210.189,149.408
+merged,tensile_strength,XGBoost,1964,0.836,178.839,119.684
+merged,tensile_strength,LightGBM,1964,0.829,182.499,120.785

@@ -4,9 +4,9 @@
 Best model by 5-fold GroupKFold-by-DOI: **LightGBM, tuned with Optuna**
 (`outputs/nb06_best_params.json`).
 
-Tuned params (5-trial smoke test, verified 28 Nov 2026):
-n_estimators 382, num_leaves 40, max_depth 5, learning_rate 0.022,
-subsample 0.845, colsample_bytree 0.656, reg_lambda 0.384, min_child_weight 8.
+Tuned params (reproduction run, 1 Dec 2026, 5 Optuna trials, 3 folds, seed 42):
+n_estimators 337, num_leaves 53, max_depth 4, learning_rate 0.0403,
+subsample 0.837, colsample_bytree 0.619, reg_lambda 1.641, min_child_weight 4.
 
 The saved `.pkl` is **not** in this repo — retrain with Notebook 06.
 `outputs/nb06_best_model_info.json` records the features and GroupCV scores.
@@ -23,14 +23,14 @@ Features (42 numeric + `steel_family`): 17 elements, CE_IIW, total_alloy,
 confidence_score, has_Fe, 6 HT temperatures + `has_*` flags, 4 holding times,
 5 process flags.
 
-## Evaluation (verified 28 Nov 2026, 5 Optuna trials)
+## Evaluation (reproduction run, 1 Dec 2026, 5 Optuna trials, 3 folds, seed 42)
 
 | Test | Best | R² | RMSE |
 |---|---|---|---|
 | Random 80/20 | Random Forest (untuned) | 0.801 | 183 MPa |
 | GroupKFold by DOI, 5-fold | LightGBM (tuned) | 0.374 | 321 MPa |
-| LOFO, AHSS hold-out | LightGBM (tuned) | 0.275 | 290 MPa |
-| LOFO, mean across families | — | ~0.04 | — |
+| LOFO, AHSS hold-out | LightGBM (tuned) | 0.278 | 289 MPa |
+| LOFO, mean across families | — | 0.038 | — |
 
 Tuning for GroupKFold improves the honest metric slightly (untuned RF
 GroupCV R² 0.329 → tuned LightGBM 0.374) but worsens the random split
@@ -40,11 +40,19 @@ expected: tuning for cross-paper generalisation sacrifices within-paper fit.
 ## Limitations
 - LLM-extracted data, noisy; Fe missing ~47%.
 - HT temperature coverage only 46% of rows.
-- LOFO fails badly on Tool & Special Steels (R² ≈ −0.95, n=407) — the model
+- LOFO fails badly on Tool & Special Steels (R² ≈ −0.97, n=407) — the model
   has not learned transferable physics for that family.
 - SHAP top features (C, CE_IIW, Ti, Cr) agree with metallurgy, but
   correlated features (CE_IIW vs C) mean SHAP and permutation importance
   should be read together.
+
+## Related notebooks
+- Notebook 06-GPU (Kaggle kernel 148222724, v4 COMPLETE 29 Nov 2026) is not
+  in this repo as an executed notebook — see the README note on the two 0.392
+  figures.
+- Notebooks 07–08 (physics features, per-family audit, dataset merge,
+  scoped inverse design) are executed in this repo — re-executed 2 Dec 2026 —
+  with their comparison tables in `outputs/`; see the README roadmap.
 
 ## Ethical / safety notes
 No personal data in the training data. Do not use predictions for

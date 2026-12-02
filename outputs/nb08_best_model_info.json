@@ -1,0 +1,220 @@
+{
+  "notebook": "08_Inverse_Design_Scoped",
+  "forward_models": {
+    "yield_strength": [
+      "HistGB (primary)",
+      "XGBoost",
+      "Random Forest"
+    ],
+    "tensile_strength": [
+      "LightGBM (primary)",
+      "HistGB",
+      "XGBoost"
+    ]
+  },
+  "features": [
+    "C",
+    "Mn",
+    "Si",
+    "Cr",
+    "Ni",
+    "Mo",
+    "V",
+    "Cu",
+    "Al",
+    "Ti",
+    "Nb",
+    "P",
+    "S",
+    "N",
+    "Co",
+    "W",
+    "Fe",
+    "CE_IIW",
+    "total_alloy",
+    "confidence_score",
+    "has_Fe",
+    "aust_temp",
+    "temper_temp",
+    "anneal_temp",
+    "solution_temp",
+    "aging_temp",
+    "homog_temp",
+    "has_aust_temp",
+    "has_temper_temp",
+    "has_anneal_temp",
+    "has_solution_temp",
+    "has_aging_temp",
+    "has_homog_temp",
+    "temper_time_min",
+    "anneal_time_min",
+    "aust_time_min",
+    "aging_time_min",
+    "proc_quench",
+    "proc_temper",
+    "proc_anneal",
+    "proc_rolling",
+    "proc_austenit",
+    "Ms",
+    "Ac3",
+    "Pcm",
+    "Ms_minus_temper",
+    "Ac3_minus_aust",
+    "Ms_out_of_range",
+    "Ac3_out_of_range",
+    "has_composition",
+    "magpie_Z_mean",
+    "magpie_Z_std",
+    "magpie_Z_min",
+    "magpie_Z_max",
+    "magpie_M_mean",
+    "magpie_M_std",
+    "magpie_M_min",
+    "magpie_M_max",
+    "magpie_EN_mean",
+    "magpie_EN_std",
+    "magpie_EN_min",
+    "magpie_EN_max",
+    "magpie_group_mean",
+    "magpie_group_std",
+    "magpie_group_min",
+    "magpie_group_max",
+    "magpie_valence_mean",
+    "magpie_valence_std",
+    "magpie_valence_min",
+    "magpie_valence_max",
+    "magpie_r_cov_mean",
+    "magpie_r_cov_std",
+    "magpie_r_cov_min",
+    "magpie_r_cov_max",
+    "steel_family_Advanced High-Strength Steels (AHSS)",
+    "steel_family_Carbon & Low-alloy Steels",
+    "steel_family_Fe-based alloys without further subdivision",
+    "steel_family_Stainless Steels",
+    "steel_family_Tool & Special Steels",
+    "quench_air",
+    "quench_brine",
+    "quench_furnace",
+    "quench_gas",
+    "quench_oil",
+    "quench_salt",
+    "quench_water"
+  ],
+  "n_features": 86,
+  "training_rows": 12841,
+  "training_rows_by_source": {
+    "steelprobench": 11482,
+    "steel_pp": 1112,
+    "steelbench": 247
+  },
+  "held_out_recovery_rows": {
+    "Advanced High-Strength Steels (AHSS)": {
+      "material_name": "7Mn\u20130Nb-620\u00b0C",
+      "yield_strength_MPa": 675.0
+    },
+    "Carbon & Low-alloy Steels": {
+      "material_name": "AISI 1050 H2",
+      "yield_strength_MPa": 650.0
+    },
+    "Fe-based alloys without further subdivision": {
+      "material_name": "0Cu0Ni-SAT",
+      "yield_strength_MPa": 700.342
+    },
+    "Stainless Steels": {
+      "material_name": "T780",
+      "yield_strength_MPa": 548.1
+    }
+  },
+  "error_bars_groupcv": {
+    "yield_strength": {
+      "model": "HistGB",
+      "R2": 0.386,
+      "RMSE_MPa": 319.396,
+      "protocol": "07e A1, SP test rows"
+    },
+    "tensile_strength": {
+      "model": "LightGBM",
+      "R2": 0.48,
+      "RMSE_MPa": 316.179,
+      "protocol": "07e A2, all-merged rows"
+    }
+  },
+  "scope": {
+    "in_scope_families": [
+      "Advanced High-Strength Steels (AHSS)",
+      "Carbon & Low-alloy Steels",
+      "Fe-based alloys without further subdivision",
+      "Stainless Steels"
+    ],
+    "out_of_scope": "Tool & Special Steels",
+    "lofo_yield_merged_mean_of_best2": {
+      "Carbon & Low-alloy Steels": 0.287,
+      "Advanced High-Strength Steels (AHSS)": 0.261,
+      "Fe-based alloys without further subdivision": 0.426,
+      "Stainless Steels": 0.165,
+      "Tool & Special Steels": -0.47
+    },
+    "elongation": "NOT a design target \u2014 Notebook 07 LOFO mean about -0.13 (does not validate)"
+  },
+  "tool_guard": {
+    "signature_rules": [
+      "C >= 0.8 and Cr >= 4 (high-C/high-Cr)",
+      "Ni >= 15 and Co >= 5 and Cr < 2 (maraging-like)"
+    ],
+    "nn_cap_standardized_units": 0.629,
+    "nn_cap_definition": "99th percentile of leave-one-out NN distances among training rows",
+    "guard_refusal_rate_on_training_rows": "Tool 98.0%; Carbon 0.6%, AHSS 0.9%, Stainless 2.0%, Fe-based 3.5% (conservative by design)"
+  },
+  "design_space": {
+    "Advanced High-Strength Steels (AHSS)": {
+      "yield_range_MPa": [
+        203.60000000000002,
+        1620.0999999999995
+      ],
+      "temper_range_C": [
+        200.0,
+        650.0
+      ],
+      "aust_temp_fixed_C": 900.0
+    },
+    "Carbon & Low-alloy Steels": {
+      "yield_range_MPa": [
+        150.10272,
+        1981.079999999998
+      ],
+      "temper_range_C": [
+        180.0,
+        760.0
+      ],
+      "aust_temp_fixed_C": 900.0
+    },
+    "Fe-based alloys without further subdivision": {
+      "yield_range_MPa": [
+        155.10652000000002,
+        1953.8158399999995
+      ],
+      "temper_range_C": [
+        200.0,
+        780.0
+      ],
+      "aust_temp_fixed_C": 950.0
+    },
+    "Stainless Steels": {
+      "yield_range_MPa": [
+        161.06,
+        2135.372080000004
+      ],
+      "temper_range_C": [
+        191.0,
+        790.0
+      ],
+      "aust_temp_fixed_C": 1010.0
+    }
+  },
+  "files": [
+    "nb08_design_candidates.csv",
+    "nb08_recovery_test.csv",
+    "nb08_forward_models.pkl",
+    "nb08_best_model_info.json"
+  ]
+}

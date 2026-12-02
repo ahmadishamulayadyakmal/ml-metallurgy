@@ -14,14 +14,14 @@ composition → mechanical properties, evaluated honestly — not just on a rand
 
 | Test | Best model | R² | RMSE (MPa) |
 |---|---|---|---|
-| Random 80/20 split (Notebook 04/05 headline) | Random Forest, untuned | **0.801** | **183** |
+| Random 80/20 split (Notebook 06; Notebook 04's own random split is RF 0.750 / 205 MPa) | Random Forest, untuned | **0.801** | **183** |
 | 5-fold GroupKFold by DOI — no paper in train and test | LightGBM, tuned | **0.374** | **321** |
-| Leave-one-family-out, AHSS hold-out | LightGBM, tuned | 0.275 | 290 |
+| Leave-one-family-out, AHSS hold-out | LightGBM, tuned | 0.278 | 289 |
 
 The gap between the first and second rows **is the finding**: a random split
 leaks papers (same DOI in train and test) and flatters the model. GroupKFold
 by DOI is the number to trust for a new paper. Leave-one-family-out is still
-poor (mean R² ≈ 0.04 across families; Tool & Special Steels R² ≈ −0.95),
+poor (mean R² ≈ 0.04 across families; Tool & Special Steels R² ≈ −0.97),
 so the next gain is better physics features, not more tuning — see Notebook 07
 in [Roadmap](#roadmap).
 
@@ -82,6 +82,21 @@ NB06_TRIALS=5 NB06_FOLDS=3 jupyter nbconvert --to notebook --execute --inplace \
 | 05 | `05_HeatTreatment_Temperatures.ipynb` | Extract real HT temperatures from JSON |
 | 06 | `06_Tuning_Honest_Evaluation_SHAP.ipynb` | Optuna tuning + GroupKFold + LOFO + SHAP |
 | 06-GPU | `06_Tuning_Honest_Evaluation_SHAP_GPU.ipynb` | Same as 06, free-GPU version (Kaggle 2×T4 / Colab T4) |
+| 07 | `07_Physics_Features_MultiOutput.ipynb` | Physics features (Ms, Ac3, Pcm, Magpie) + multi-output (yield + tensile + elongation) |
+| 07b | `07b_Per-Family_Data_Audit.ipynb` | Per-family data audit + cleaning rules (12,308 → 11,486 rows) |
+| 07c | `07c_Sub-Family_Feature.ipynb` | Sub-family (`classification`) feature, with-vs-without |
+| 07d | `07d_Train_Without_Fe-Based.ipynb` | Train without Fe-based alloys, control vs treatment |
+| 07e | `07e_Merge_New_Datasets_Retest.ipynb` | Merge two new open datasets (steel process–property + SteelBench) and re-test the Notebook 08 bar |
+| 08 | `08_Inverse_Design_Scoped.ipynb` | Scoped inverse design (4 families; Tool & Special Steels out) |
+
+> **Note on the two 0.392 figures.** Notebook 06-GPU on Kaggle (kernel
+> 148222724, v4 COMPLETE 29 Nov 2026) reported tuned LightGBM GroupCV
+> R² 0.392 / RMSE 317.3 MPa — but its executed notebook and output tables
+> are **not** in this repo yet, so that number is not reproduced here.
+> Notebook 07e's "XGBoost GroupCV yield 0.392 / RMSE 317.9 MPa" (2 Dec 2026
+> re-run; on 30 Nov the same 0.392 belonged to HistGB) is a
+> **different** number: the best model on the *merged* dataset (13,971 rows).
+> Same R² to three decimals, different data and model — do not confuse them.
 
 Each notebook installs its own dependencies in its first cell — a Colab
 notebook has its own runtime, so installs do not carry over between notebooks.
@@ -122,13 +137,15 @@ is the practical way to run it. See `docs/model-card.md`.
 ml-metallurgy/
 ├── README.md
 ├── requirements.txt
-├── notebooks/          # 01-06 + 06-GPU, run in order
+├── notebooks/          # 01-08 + 06-GPU, run in order
 ├── data/
 │   ├── README.md       # where to get the full data
 │   └── steelprobench_sample.csv   # 500 rows, for smoke tests
 ├── src/
 │   └── features.py     # CE_IIW, total_alloy, has_Fe — same logic as Notebook 02
-├── outputs/            # verified Notebook 06 tables + SHAP plots (no .pkl — retrain)
+├── outputs/            # verified Notebook 06 tables + SHAP plots (no .pkl — retrain),
+│                       # plus Notebook 07–08 comparison tables (nb07*, nb07b*, nb07c*,
+│                       # nb07d*, nb07e*, nb08*)
 └── docs/
     ├── model-card.md
     ├── REFERENCES.md
@@ -159,68 +176,74 @@ Optuna hyperparameters — an earlier version silently ignored them.
 
 ## Roadmap
 
-- [x] Notebooks 01–06, verified end-to-end on real data (Notebook 06 re-verified 1 Dec 2026, 5-trial smoke run)
+- [x] Notebooks 01–06, verified end-to-end on real data (Notebook 06 re-verified 1 Dec 2026, 5-trial smoke run; Notebooks 01–05 re-executed 2 Dec 2026, all cells passed)
 - [x] GPU version for free Kaggle / Colab
 - [x] Notebook 07 — physics features (Ms, Ac3, Pcm, Magpie) + multi-output
       (yield + tensile + elongation) + `confidence_score` filtering — verified
-      end-to-end 29 Nov 2026 (39 min, all cells passed). Honest result: physics
-      features did not beat the Notebook 06 yield baselines (see the notebook's
-      checkpoint); confidence filtering did not help honest validation either.
+      end-to-end 29 Nov 2026; re-executed 2 Dec 2026 (2,779 s / 46 min, all
+      cells passed). Honest result: physics features did not beat the Notebook
+      06 yield baselines (re-run: best yield GroupCV HistGB 0.368 / 322.0 MPa,
+      LightGBM 0.364 / 322.6 MPa, vs Notebook 06 LightGBM 0.374 / 321 MPa);
+      confidence filtering did not help honest validation either.
 - [x] Notebook 07b — per-family data audit + cleaning rules (822 of 12,308 rows
       dropped: non-steels, C > 2.5 wt%, all-zero compositions, exact duplicates) —
-      verified end-to-end 29 Nov 2026 (22 min, all cells passed). Honest result:
+      verified end-to-end 29 Nov 2026; re-executed 2 Dec 2026 (1,556 s / 26 min,
+      all cells passed; LOFO table byte-identical to 29 Nov). Honest result:
       cleaning helps modestly — Random Forest yield GroupCV 0.332 → 0.361,
       LOFO mean 0.072 → 0.129 — but Notebook 08 inverse design is still premature.
 - [x] Notebook 07c — sub-family (`classification`) feature, with-vs-without on the
-      cleaned data — verified end-to-end 29 Nov 2026 (full run ~43 min incl. GroupCV;
-      LOFO cells re-verified after a control-check fix). Honest result: tiny GroupCV
+      cleaned data — verified end-to-end 29 Nov 2026; re-executed 2 Dec 2026
+      (2,066 s / 34 min, all cells passed). Honest result: tiny GroupCV
       gains (yield XGBoost 0.387 → 0.393, tensile XGBoost 0.453 → 0.457) but LOFO
-      gets worse (yield XGB 0.153 → 0.126, Tool −0.487 → −0.668) — the feature does
-      not help honest metrics, and Notebook 08 is still not viable.
+      gets worse (yield XGB 0.153 → 0.126, Tool −0.499 → −0.676) — the feature does
+      not help honest metrics, and Notebook 08 is still not viable. (The 29 Nov
+      text said Tool −0.487 → −0.668; the correct figures from the LOFO table are
+      −0.499 → −0.676. Best-2 models flipped to XGBoost+LightGBM on the re-run;
+      best model XGBoost, 0.387 / 319.1 MPa.)
 - [x] Notebook 07d — train without Fe-based, control vs treatment on identical
-      test rows — verified end-to-end 30 Nov 2026 (~25 min: GroupCV 1,315 s, LOFO +
-      save 156 s; LOFO cells re-verified in stage 2 after a print-string fix).
+      test rows — verified end-to-end 30 Nov 2026; re-executed 2 Dec 2026
+      (1,322 s / 22 min, all cells passed).
       Honest result: dropping Fe-based does NOT help — GroupCV on matched 4-family
-      test rows is flat to slightly worse (yield HistGB 0.390 → 0.378, XGBoost
-      0.389 → 0.385), and LOFO gets much worse (yield XGB 0.089 → 0.007, HistGB
-      0.082 → 0.037; Stainless collapses 0.187 → −0.151, AHSS −0.124, Carbon
-      −0.111) while Tool improves (−0.487 → −0.170). The treatment model still
-      predicts Fe-based rows almost as well as the control (yield XGB 0.335 vs
-      0.366), so Fe-based is not a different regime — its rows carry signal,
-      especially for Stainless. Notebook 08 is still not viable.
+      test rows is flat to slightly worse (yield HistGB 0.385 → 0.377, XGBoost
+      0.389 → 0.385), and LOFO gets much worse (yield XGB 0.089 → 0.007; second
+      model flips to LightGBM, 0.090 on no_fe; Stainless collapses 0.188 → −0.081,
+      AHSS −0.121, Carbon −0.093) while Tool improves (−0.488 → −0.153). The
+      treatment model still predicts Fe-based rows almost as well as the control
+      (yield XGB 0.335 vs 0.366), so Fe-based is not a different regime — its rows
+      carry signal, especially for Stainless. Notebook 08 is still not viable.
 - [x] Notebook 07e — merge two new open datasets (steel process–property,
       Zenodo 24231683; SteelBench v1.0, Zenodo 18530558, both CC BY 4.0) into
       SteelProBench and re-test the Notebook 08 bar — verified end-to-end
-      30 Nov 2026 (stage 1 data cells 11 s; A1 GroupCV 1,830 s; A2 2,612 s;
-      LOFO re-verified in stage 2c after two control-check fixes; best model
-      saved). Honest result: the merge adds Tool 359 → 405 rows (+46, +40 with
+      30 Nov 2026; re-executed 2 Dec 2026 (3,471 s / 58 min, all cells passed).
+      Honest result: the merge adds Tool 359 → 405 rows (+46, +40 with
       yield, +38 with all three targets — all from the process–property set;
       SteelBench adds 0 Tool rows) and only 87 of 1,601 conflicting-label
       groups (5.4%) gain a distinguishing processing feature, so GroupCV does
-      not move (yield deltas −0.005 to +0.002, noise) and LOFO gets slightly
-      worse (yield 5-family mean 0.147 → 0.134, 4-family 0.081 → 0.061, Tool
-      −0.402 → −0.470). The Notebook 08 bar FAILS on all three counts, so the
+      not move (yield deltas −0.005 to +0.001, noise) and LOFO gets slightly
+      worse (yield 5-family mean 0.147 → 0.145, 4-family 0.081 → 0.074, Tool
+      −0.402 → −0.417). The Notebook 08 bar FAILS on all three counts, so the
       next move is the scoped Notebook 08, not hand-extraction. EMK
-      sensitivity (cell 12) run locally 30 Nov 2026: adding the 753 EMK
+      sensitivity re-run 2 Dec 2026: adding the 753 EMK
       spec-minimum rows to training does not move the bar (GroupCV yield
-      deltas −0.013 to +0.003, LOFO yield mean 0.134 → 0.137, Tool −0.470 →
-      −0.466) — the exclusion stands. Best merged model: HistGB, GroupCV yield
+      deltas −0.009 to +0.003) — the exclusion stands. Best merged model:
+      XGBoost (on 30 Nov it was HistGB at the same 0.392), GroupCV yield
       0.392/317.9 MPa, retrained on 12,698 merged rows.
 - [x] Notebook 08 — scoped inverse design (Carbon & Low-alloy, AHSS, Fe-based,
-      Stainless; Tool & Special Steels OUT) — verified end-to-end 30 Nov 2026
-      (~10 min, all cells passed). Forward models: yield HistGB + XGBoost + RF,
-      tensile LightGBM + HistGB + XGBoost, 86 features, 12,841 train_default
-      rows; live 3-fold GroupCV check R² 0.390 / RMSE 318.7 MPa confirms the 07e
-      error bars (yield ±318 MPa, tensile ±318 MPa). Tool guard (signature +
-      nearest-neighbour + manifold cap 0.629) refuses 98.0% of Tool rows; D2-like
-      request refused, AISI 4140 passes, off-manifold request refused. Recovery
-      test: the designer recovers the property (miss ≤ 5 MPa on all four steels,
-      joint recovery +5/+3 MPa) but NOT the composition (distances 2.04–2.59
-      standardized units from the real steels) — inverse design here is
-      non-unique. Worked examples: Carbon 900 MPa (901 ± 318 MPa), Stainless
-      350 MPa (350 ± 318 MPa, 310S-like), joint Carbon 800/1000 MPa
-      (801/1001 MPa); Carbon 2200 MPa is flagged NOT_ACHIEVABLE (range caps at
-      1981 MPa, best candidate 2070 MPa).
+      Stainless; Tool & Special Steels OUT) — verified end-to-end 30 Nov 2026;
+      re-executed 2 Dec 2026 (160 s, all cells passed). Forward models: yield
+      HistGB + XGBoost + RF, tensile LightGBM + HistGB + XGBoost, 86 features,
+      12,841 train_default rows; live 3-fold GroupCV check R² 0.389 / RMSE
+      319.1 MPa confirms the 07e error bars (yield ±319 MPa, tensile ±316 MPa).
+      Tool guard (signature + nearest-neighbour + manifold cap 0.629) refuses
+      98.0% of Tool rows; D2-like request refused, AISI 4140 passes,
+      off-manifold request refused. Recovery test: the designer recovers the
+      property (miss ≤ 5 MPa on all four steels — 0 / −1 / +4 / +1 MPa; joint
+      recovery −1 / −13 MPa) but NOT the composition (distances 1.85–3.55
+      standardized units from the real steels; joint 0.62) — inverse design here
+      is non-unique. Worked examples: Carbon 900 MPa (902 ± 319 MPa), Stainless
+      350 MPa (352 ± 319 MPa, 310S-like), joint Carbon 800/1000 MPa
+      (811/997 MPa); Carbon 2200 MPa is flagged NOT_ACHIEVABLE (range caps at
+      1981 MPa, best candidate 2062 MPa).
 - [ ] Plugging the model into a web app
 - [ ] Refactor `src/` into a trainable package (`src/train.py`, `src/evaluate.py`)
 

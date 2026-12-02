@@ -1,0 +1,6 @@
+Family,n,mean,median,pct_ge_0.5,pct_ge_0.7,min,max
+Advanced High-Strength Steels (AHSS),2860,0.495,0.333,44.8,17.2,0.33,1.0
+Carbon & Low-alloy Steels,4462,0.49,0.333,43.2,16.2,0.33,1.0
+Fe-based alloys without further subdivision,1916,0.558,0.567,77.6,9.7,0.33,1.0
+Stainless Steels,2663,0.549,0.556,57.2,22.7,0.33,1.0
+Tool & Special Steels,407,0.539,0.552,56.3,18.9,0.33,1.0

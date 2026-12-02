@@ -1,0 +1,17 @@
+Setting,Target,Model,GroupCV R2 mean,GroupCV R2 std,GroupCV RMSE mean,GroupCV RMSE std
+without_sub,yield_strength,Random Forest,0.361,0.025,325.783,7.427
+without_sub,yield_strength,HistGB,0.385,0.035,319.61,6.458
+without_sub,yield_strength,XGBoost,0.387,0.035,319.051,7.519
+without_sub,yield_strength,LightGBM,0.383,0.026,320.213,6.493
+without_sub,tensile_strength,Random Forest,0.423,0.037,332.763,25.088
+without_sub,tensile_strength,HistGB,0.437,0.04,328.229,19.508
+without_sub,tensile_strength,XGBoost,0.453,0.043,323.819,23.861
+without_sub,tensile_strength,LightGBM,0.44,0.054,327.282,23.766
+with_sub,yield_strength,Random Forest,0.365,0.025,324.901,8.801
+with_sub,yield_strength,HistGB,0.391,0.031,318.048,4.547
+with_sub,yield_strength,XGBoost,0.393,0.034,317.509,7.561
+with_sub,yield_strength,LightGBM,0.392,0.028,317.833,5.911
+with_sub,tensile_strength,Random Forest,0.427,0.033,331.543,24.52
+with_sub,tensile_strength,HistGB,0.449,0.048,325.112,25.767
+with_sub,tensile_strength,XGBoost,0.457,0.043,322.673,25.665
+with_sub,tensile_strength,LightGBM,0.449,0.056,324.746,25.832

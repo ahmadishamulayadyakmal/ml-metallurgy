@@ -1,0 +1,41 @@
+Setting,Target,Model,Family,n,R2,RMSE,MAE
+control,yield_strength,XGBoost,Advanced High-Strength Steels (AHSS),3067,0.259,298.964,234.421
+control,yield_strength,XGBoost,Carbon & Low-alloy Steels,4950,0.302,333.494,256.582
+control,yield_strength,XGBoost,Fe-based alloys without further subdivision,1574,0.421,319.04,233.158
+control,yield_strength,XGBoost,Stainless Steels,2708,0.175,374.795,278.444
+control,yield_strength,XGBoost,Tool & Special Steels,399,-0.409,570.435,441.899
+control,yield_strength,HistGB,Advanced High-Strength Steels (AHSS),3067,0.258,299.182,234.245
+control,yield_strength,HistGB,Carbon & Low-alloy Steels,4950,0.284,337.656,260.33
+control,yield_strength,HistGB,Fe-based alloys without further subdivision,1574,0.404,323.787,238.27
+control,yield_strength,HistGB,Stainless Steels,2708,0.175,374.837,279.231
+control,yield_strength,HistGB,Tool & Special Steels,399,-0.396,567.731,447.761
+control,tensile_strength,XGBoost,Advanced High-Strength Steels (AHSS),2837,0.326,312.805,232.306
+control,tensile_strength,XGBoost,Carbon & Low-alloy Steels,4255,0.389,349.987,276.798
+control,tensile_strength,XGBoost,Fe-based alloys without further subdivision,1331,0.528,323.973,237.138
+control,tensile_strength,XGBoost,Stainless Steels,2304,0.138,373.236,285.682
+control,tensile_strength,XGBoost,Tool & Special Steels,371,-0.303,517.781,393.071
+control,tensile_strength,LightGBM,Advanced High-Strength Steels (AHSS),2837,0.282,322.911,241.702
+control,tensile_strength,LightGBM,Carbon & Low-alloy Steels,4255,0.414,342.684,272.211
+control,tensile_strength,LightGBM,Fe-based alloys without further subdivision,1331,0.539,320.222,233.836
+control,tensile_strength,LightGBM,Stainless Steels,2304,0.11,379.255,289.172
+control,tensile_strength,LightGBM,Tool & Special Steels,371,-0.295,516.331,399.51
+merged,yield_strength,XGBoost,Advanced High-Strength Steels (AHSS),3067,0.268,297.25,229.936
+merged,yield_strength,XGBoost,Carbon & Low-alloy Steels,4950,0.31,331.438,257.059
+merged,yield_strength,XGBoost,Fe-based alloys without further subdivision,1574,0.436,315.106,230.776
+merged,yield_strength,XGBoost,Stainless Steels,2708,0.185,372.575,283.286
+merged,yield_strength,XGBoost,Tool & Special Steels,399,-0.528,593.994,467.88
+merged,yield_strength,HistGB,Advanced High-Strength Steels (AHSS),3067,0.255,299.831,237.086
+merged,yield_strength,HistGB,Carbon & Low-alloy Steels,4950,0.264,342.513,262.2
+merged,yield_strength,HistGB,Fe-based alloys without further subdivision,1574,0.416,320.649,236.175
+merged,yield_strength,HistGB,Stainless Steels,2708,0.146,381.452,294.423
+merged,yield_strength,HistGB,Tool & Special Steels,399,-0.306,549.286,441.959
+merged,tensile_strength,XGBoost,Advanced High-Strength Steels (AHSS),2837,0.333,311.352,227.854
+merged,tensile_strength,XGBoost,Carbon & Low-alloy Steels,4255,0.402,346.316,275.829
+merged,tensile_strength,XGBoost,Fe-based alloys without further subdivision,1331,0.542,319.202,232.501
+merged,tensile_strength,XGBoost,Stainless Steels,2304,0.145,371.749,291.079
+merged,tensile_strength,XGBoost,Tool & Special Steels,371,-0.311,519.464,399.301
+merged,tensile_strength,HistGB,Advanced High-Strength Steels (AHSS),2837,0.319,314.458,232.489
+merged,tensile_strength,HistGB,Carbon & Low-alloy Steels,4255,0.401,346.565,276.647
+merged,tensile_strength,HistGB,Fe-based alloys without further subdivision,1331,0.543,318.702,233.609
+merged,tensile_strength,HistGB,Stainless Steels,2304,0.11,379.301,299.94
+merged,tensile_strength,HistGB,Tool & Special Steels,371,-0.055,465.907,361.667

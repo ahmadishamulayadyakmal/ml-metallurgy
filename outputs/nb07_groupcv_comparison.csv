@@ -1,0 +1,25 @@
+Setting,Target,Model,GroupCV R2 mean,GroupCV R2 std,GroupCV RMSE mean,GroupCV RMSE std
+all,yield_strength,Random Forest,0.332,0.086,331.466,12.477
+all,tensile_strength,Random Forest,0.409,0.069,337.403,16.843
+all,elongation,Random Forest,0.244,0.08,16.024,0.259
+all,yield_strength,HistGB,0.368,0.095,322.033,14.229
+all,tensile_strength,HistGB,0.419,0.082,334.315,19.953
+all,elongation,HistGB,0.262,0.086,15.816,0.116
+all,yield_strength,XGBoost,0.365,0.09,322.723,13.063
+all,tensile_strength,XGBoost,0.427,0.081,331.976,19.878
+all,elongation,XGBoost,0.26,0.08,15.846,0.215
+all,yield_strength,LightGBM,0.364,0.108,322.603,17.809
+all,tensile_strength,LightGBM,0.411,0.107,336.072,27.155
+all,elongation,LightGBM,0.269,0.088,15.736,0.293
+conf>=0.5,yield_strength,Random Forest,0.312,0.06,348.336,24.516
+conf>=0.5,tensile_strength,Random Forest,0.404,0.076,345.499,41.488
+conf>=0.5,elongation,Random Forest,0.279,0.046,16.393,0.885
+conf>=0.5,yield_strength,HistGB,0.338,0.063,341.931,26.116
+conf>=0.5,tensile_strength,HistGB,0.4,0.088,345.629,34.67
+conf>=0.5,elongation,HistGB,0.291,0.07,16.246,1.164
+conf>=0.5,yield_strength,XGBoost,0.338,0.047,341.7,20.177
+conf>=0.5,tensile_strength,XGBoost,0.411,0.082,342.576,34.207
+conf>=0.5,elongation,XGBoost,0.292,0.05,16.254,1.103
+conf>=0.5,yield_strength,LightGBM,0.335,0.055,342.59,24.223
+conf>=0.5,tensile_strength,LightGBM,0.397,0.105,345.706,35.196
+conf>=0.5,elongation,LightGBM,0.264,0.056,16.562,1.035

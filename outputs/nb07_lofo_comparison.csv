@@ -1,0 +1,61 @@
+Setting,Family,Target,Model,n,R2,RMSE,MAE
+all,Advanced High-Strength Steels (AHSS),yield_strength,XGBoost,2860,0.26,293.082,229.555
+all,Advanced High-Strength Steels (AHSS),tensile_strength,XGBoost,2585,0.295,315.04,231.779
+all,Advanced High-Strength Steels (AHSS),elongation,XGBoost,2553,0.314,16.572,11.619
+all,Carbon & Low-alloy Steels,yield_strength,XGBoost,4462,0.363,314.144,241.844
+all,Carbon & Low-alloy Steels,tensile_strength,XGBoost,3727,0.386,344.589,272.968
+all,Carbon & Low-alloy Steels,elongation,XGBoost,3345,0.039,11.222,7.8
+all,Fe-based alloys without further subdivision,yield_strength,XGBoost,1916,0.378,325.664,238.811
+all,Fe-based alloys without further subdivision,tensile_strength,XGBoost,1577,0.457,345.684,254.7
+all,Fe-based alloys without further subdivision,elongation,XGBoost,1509,0.127,15.827,11.12
+all,Stainless Steels,yield_strength,XGBoost,2663,0.164,378.328,281.805
+all,Stainless Steels,tensile_strength,XGBoost,2199,0.144,378.11,287.205
+all,Stainless Steels,elongation,XGBoost,2158,0.081,22.647,17.326
+all,Tool & Special Steels,yield_strength,XGBoost,407,-0.587,597.733,476.928
+all,Tool & Special Steels,tensile_strength,XGBoost,369,-0.523,555.977,424.631
+all,Tool & Special Steels,elongation,XGBoost,314,-1.269,10.921,8.779
+all,Advanced High-Strength Steels (AHSS),yield_strength,HistGB,2860,0.274,290.384,227.621
+all,Advanced High-Strength Steels (AHSS),tensile_strength,HistGB,2585,0.288,316.612,232.571
+all,Advanced High-Strength Steels (AHSS),elongation,HistGB,2553,0.283,16.941,11.951
+all,Carbon & Low-alloy Steels,yield_strength,HistGB,4462,0.337,320.532,249.91
+all,Carbon & Low-alloy Steels,tensile_strength,HistGB,3727,0.402,340.052,270.673
+all,Carbon & Low-alloy Steels,elongation,HistGB,3345,0.02,11.332,7.948
+all,Fe-based alloys without further subdivision,yield_strength,HistGB,1916,0.378,325.526,240.762
+all,Fe-based alloys without further subdivision,tensile_strength,HistGB,1577,0.458,345.201,262.568
+all,Fe-based alloys without further subdivision,elongation,HistGB,1509,0.152,15.599,11.097
+all,Stainless Steels,yield_strength,HistGB,2663,0.164,378.43,278.754
+all,Stainless Steels,tensile_strength,HistGB,2199,0.093,389.195,295.758
+all,Stainless Steels,elongation,HistGB,2158,0.176,21.453,16.273
+all,Tool & Special Steels,yield_strength,HistGB,407,-0.473,575.805,458.248
+all,Tool & Special Steels,tensile_strength,HistGB,369,-0.602,570.192,444.482
+all,Tool & Special Steels,elongation,HistGB,314,-1.286,10.963,8.791
+conf>=0.5,Advanced High-Strength Steels (AHSS),yield_strength,XGBoost,1281,0.208,308.9,244.725
+conf>=0.5,Advanced High-Strength Steels (AHSS),tensile_strength,XGBoost,1149,0.209,339.253,248.107
+conf>=0.5,Advanced High-Strength Steels (AHSS),elongation,XGBoost,1121,0.291,18.07,12.718
+conf>=0.5,Carbon & Low-alloy Steels,yield_strength,XGBoost,1929,0.162,353.756,273.456
+conf>=0.5,Carbon & Low-alloy Steels,tensile_strength,XGBoost,1534,0.262,362.178,286.707
+conf>=0.5,Carbon & Low-alloy Steels,elongation,XGBoost,1338,0.112,10.049,7.475
+conf>=0.5,Fe-based alloys without further subdivision,yield_strength,XGBoost,1486,0.295,354.652,262.751
+conf>=0.5,Fe-based alloys without further subdivision,tensile_strength,XGBoost,1210,0.403,374.212,280.452
+conf>=0.5,Fe-based alloys without further subdivision,elongation,XGBoost,1154,0.053,16.437,11.519
+conf>=0.5,Stainless Steels,yield_strength,XGBoost,1523,0.151,396.26,298.02
+conf>=0.5,Stainless Steels,tensile_strength,XGBoost,1271,0.1,398.874,309.331
+conf>=0.5,Stainless Steels,elongation,XGBoost,1201,0.06,23.038,17.338
+conf>=0.5,Tool & Special Steels,yield_strength,XGBoost,229,-1.427,708.077,565.891
+conf>=0.5,Tool & Special Steels,tensile_strength,XGBoost,201,-0.866,552.306,431.346
+conf>=0.5,Tool & Special Steels,elongation,XGBoost,178,-3.707,15.229,12.608
+conf>=0.5,Advanced High-Strength Steels (AHSS),yield_strength,HistGB,1281,0.192,312.043,244.872
+conf>=0.5,Advanced High-Strength Steels (AHSS),tensile_strength,HistGB,1149,0.257,328.799,243.474
+conf>=0.5,Advanced High-Strength Steels (AHSS),elongation,HistGB,1121,0.286,18.129,12.888
+conf>=0.5,Carbon & Low-alloy Steels,yield_strength,HistGB,1929,0.119,362.611,280.538
+conf>=0.5,Carbon & Low-alloy Steels,tensile_strength,HistGB,1534,0.246,366.162,292.586
+conf>=0.5,Carbon & Low-alloy Steels,elongation,HistGB,1338,-0.029,10.817,8.114
+conf>=0.5,Fe-based alloys without further subdivision,yield_strength,HistGB,1486,0.275,359.658,272.614
+conf>=0.5,Fe-based alloys without further subdivision,tensile_strength,HistGB,1210,0.356,388.461,292.896
+conf>=0.5,Fe-based alloys without further subdivision,elongation,HistGB,1154,0.029,16.651,11.642
+conf>=0.5,Stainless Steels,yield_strength,HistGB,1523,0.141,398.642,300.925
+conf>=0.5,Stainless Steels,tensile_strength,HistGB,1271,0.041,411.808,310.882
+conf>=0.5,Stainless Steels,elongation,HistGB,1201,0.062,23.015,17.33
+conf>=0.5,Tool & Special Steels,yield_strength,HistGB,229,-1.393,703.07,573.357
+conf>=0.5,Tool & Special Steels,tensile_strength,HistGB,201,-0.778,539.093,423.36
+conf>=0.5,Tool & Special Steels,elongation,HistGB,178,-4.033,15.748,12.24

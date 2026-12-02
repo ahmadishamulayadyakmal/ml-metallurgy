@@ -1,0 +1,4 @@
+Setting,GroupCV_R2,GroupCV_RMSE,LOFO_mean_R2
+"RAW (12,308 rows)",0.332,331.5,0.072
+CLEANED (11486 rows),0.361,325.8,0.129
+CHANGE (cleaned - raw),0.03,-5.7,0.057

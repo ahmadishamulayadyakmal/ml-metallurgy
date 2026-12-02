@@ -1,0 +1,73 @@
+{
+  "n_before": 12308,
+  "n_after": 11486,
+  "rules": {
+    "R1_C_gt_2.5": 53,
+    "R2_nonsteel": 159,
+    "R3_all_zero": 552,
+    "R4_exact_dup": 76,
+    "union_dropped": 822
+  },
+  "target_only": {
+    "R5_tensile_gt_3000": 9,
+    "R6_elongation_0_or_100": 11
+  },
+  "per_family": [
+    {
+      "Family": "Advanced High-Strength Steels (AHSS)",
+      "n_before": 2860,
+      "R1_C_gt_2.5": 1,
+      "R2_nonsteel": 32,
+      "R3_all_zero": 36,
+      "R4_exact_dup": 48,
+      "UNION_dropped": 115,
+      "dropped_pct": 4.0,
+      "n_after": 2745
+    },
+    {
+      "Family": "Carbon & Low-alloy Steels",
+      "n_before": 4462,
+      "R1_C_gt_2.5": 0,
+      "R2_nonsteel": 0,
+      "R3_all_zero": 162,
+      "R4_exact_dup": 11,
+      "UNION_dropped": 173,
+      "dropped_pct": 3.9,
+      "n_after": 4289
+    },
+    {
+      "Family": "Fe-based alloys without further subdivision",
+      "n_before": 1916,
+      "R1_C_gt_2.5": 40,
+      "R2_nonsteel": 125,
+      "R3_all_zero": 182,
+      "R4_exact_dup": 10,
+      "UNION_dropped": 342,
+      "dropped_pct": 17.8,
+      "n_after": 1574
+    },
+    {
+      "Family": "Stainless Steels",
+      "n_before": 2663,
+      "R1_C_gt_2.5": 9,
+      "R2_nonsteel": 2,
+      "R3_all_zero": 127,
+      "R4_exact_dup": 6,
+      "UNION_dropped": 144,
+      "dropped_pct": 5.4,
+      "n_after": 2519
+    },
+    {
+      "Family": "Tool & Special Steels",
+      "n_before": 407,
+      "R1_C_gt_2.5": 3,
+      "R2_nonsteel": 0,
+      "R3_all_zero": 45,
+      "R4_exact_dup": 1,
+      "UNION_dropped": 48,
+      "dropped_pct": 11.8,
+      "n_after": 359
+    }
+  ],
+  "source": "SteelProBench DOI 10.21203/rs.3.rs-9983833/v1, audit Notebook 07b"
+}

@@ -1,0 +1,33 @@
+Protocol,Setting,Target,Model,TestRows,n_test,GroupCV R2 mean,GroupCV R2 std,GroupCV RMSE mean,GroupCV RMSE std
+A1-SP-folds,control,yield_strength,Random Forest,SP,11486,0.36,0.025,326.031,7.81
+A1-SP-folds,control,yield_strength,HistGB,SP,11486,0.385,0.035,319.61,6.458
+A1-SP-folds,control,yield_strength,XGBoost,SP,11486,0.395,0.033,317.028,7.89
+A1-SP-folds,control,yield_strength,LightGBM,SP,11486,0.383,0.026,320.213,6.493
+A1-SP-folds,control,tensile_strength,Random Forest,SP,9870,0.422,0.038,333.217,25.274
+A1-SP-folds,control,tensile_strength,HistGB,SP,9870,0.437,0.04,328.229,19.508
+A1-SP-folds,control,tensile_strength,XGBoost,SP,9870,0.458,0.039,322.448,24.093
+A1-SP-folds,control,tensile_strength,LightGBM,SP,9870,0.44,0.054,327.282,23.766
+A1-SP-folds,merged,yield_strength,Random Forest,SP,11486,0.355,0.045,327.199,12.35
+A1-SP-folds,merged,yield_strength,HistGB,SP,11486,0.386,0.034,319.396,9.241
+A1-SP-folds,merged,yield_strength,XGBoost,SP,11486,0.392,0.031,317.921,10.022
+A1-SP-folds,merged,yield_strength,LightGBM,SP,11486,0.383,0.033,319.994,7.638
+A1-SP-folds,merged,tensile_strength,Random Forest,SP,9870,0.435,0.043,329.199,23.335
+A1-SP-folds,merged,tensile_strength,HistGB,SP,9870,0.448,0.04,325.296,21.933
+A1-SP-folds,merged,tensile_strength,XGBoost,SP,9870,0.468,0.043,319.13,23.047
+A1-SP-folds,merged,tensile_strength,LightGBM,SP,9870,0.448,0.044,325.342,23.411
+A2-merged-folds,merged,yield_strength,Random Forest,all-merged,12698,0.347,0.015,329.175,23.493
+A2-merged-folds,merged,yield_strength,Random Forest,SP,11486,0.338,0.017,330.525,27.324
+A2-merged-folds,merged,yield_strength,HistGB,all-merged,12698,0.401,0.015,315.173,21.412
+A2-merged-folds,merged,yield_strength,HistGB,SP,11486,0.391,0.016,316.868,23.657
+A2-merged-folds,merged,yield_strength,XGBoost,all-merged,12698,0.389,0.018,318.158,20.838
+A2-merged-folds,merged,yield_strength,XGBoost,SP,11486,0.378,0.019,320.172,22.753
+A2-merged-folds,merged,yield_strength,LightGBM,all-merged,12698,0.388,0.019,318.41,22.336
+A2-merged-folds,merged,yield_strength,LightGBM,SP,11486,0.377,0.02,320.611,24.095
+A2-merged-folds,merged,tensile_strength,Random Forest,all-merged,11098,0.454,0.031,323.658,15.658
+A2-merged-folds,merged,tensile_strength,Random Forest,SP,9870,0.435,0.036,327.941,15.83
+A2-merged-folds,merged,tensile_strength,HistGB,all-merged,11098,0.464,0.024,320.916,15.567
+A2-merged-folds,merged,tensile_strength,HistGB,SP,9870,0.442,0.029,325.826,14.185
+A2-merged-folds,merged,tensile_strength,XGBoost,all-merged,11098,0.466,0.029,320.577,19.186
+A2-merged-folds,merged,tensile_strength,XGBoost,SP,9870,0.443,0.035,325.729,18.38
+A2-merged-folds,merged,tensile_strength,LightGBM,all-merged,11098,0.48,0.022,316.179,17.131
+A2-merged-folds,merged,tensile_strength,LightGBM,SP,9870,0.457,0.03,321.404,16.418

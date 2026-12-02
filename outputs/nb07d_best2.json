@@ -1,0 +1,18 @@
+{
+  "tensile_strength|control": [
+    "XGBoost",
+    "HistGB"
+  ],
+  "tensile_strength|no_fe": [
+    "XGBoost",
+    "HistGB"
+  ],
+  "yield_strength|control": [
+    "XGBoost",
+    "HistGB"
+  ],
+  "yield_strength|no_fe": [
+    "XGBoost",
+    "LightGBM"
+  ]
+}

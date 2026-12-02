@@ -1,0 +1,6 @@
+Family,R2_raw,RMSE_raw,R2_clean,RMSE_clean,dR2
+Advanced High-Strength Steels (AHSS),0.191,306.484,0.192,306.956,0.001
+Carbon & Low-alloy Steels,0.39,307.446,0.349,319.467,-0.042
+Fe-based alloys without further subdivision,0.377,325.769,0.439,314.278,0.061
+Stainless Steels,0.122,387.914,0.121,388.189,-0.001
+Tool & Special Steels,-0.721,622.386,-0.454,582.544,0.266

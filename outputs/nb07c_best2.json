@@ -1,0 +1,18 @@
+{
+  "tensile_strength|with_sub": [
+    "XGBoost",
+    "LightGBM"
+  ],
+  "tensile_strength|without_sub": [
+    "XGBoost",
+    "LightGBM"
+  ],
+  "yield_strength|with_sub": [
+    "XGBoost",
+    "LightGBM"
+  ],
+  "yield_strength|without_sub": [
+    "XGBoost",
+    "HistGB"
+  ]
+}

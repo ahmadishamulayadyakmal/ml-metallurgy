@@ -1,0 +1,17 @@
+Setting,Target,Model,n_train,n_test,R2,RMSE,MAE
+without_sub,yield_strength,Random Forest,9188,2298,0.82,175.355,107.18
+without_sub,yield_strength,HistGB,9188,2298,0.749,207.13,148.962
+without_sub,yield_strength,XGBoost,9188,2298,0.813,178.622,120.259
+without_sub,yield_strength,LightGBM,9188,2298,0.8,184.609,123.551
+without_sub,tensile_strength,Random Forest,7908,1962,0.856,172.224,106.723
+without_sub,tensile_strength,HistGB,7908,1962,0.793,206.397,147.847
+without_sub,tensile_strength,XGBoost,7908,1962,0.851,174.937,117.042
+without_sub,tensile_strength,LightGBM,7908,1962,0.839,181.864,120.839
+with_sub,yield_strength,Random Forest,9188,2298,0.821,174.9,106.609
+with_sub,yield_strength,HistGB,9188,2298,0.747,207.59,149.998
+with_sub,yield_strength,XGBoost,9188,2298,0.814,178.26,120.017
+with_sub,yield_strength,LightGBM,9188,2298,0.804,182.723,122.866
+with_sub,tensile_strength,Random Forest,7908,1962,0.856,172.058,106.325
+with_sub,tensile_strength,HistGB,7908,1962,0.794,205.692,145.978
+with_sub,tensile_strength,XGBoost,7908,1962,0.847,177.125,117.804
+with_sub,tensile_strength,LightGBM,7908,1962,0.837,183.228,121.218
