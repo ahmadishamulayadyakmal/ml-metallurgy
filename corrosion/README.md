@@ -35,8 +35,12 @@ because cross-section is lost.
 
 Full tables: `outputs/nb03_random_split_comparison.csv`,
 `outputs/nb04_groupcv_comparison.csv`, `outputs/nb04_loso_by_study.csv`.
-Plots: `outputs/nb03_actual_vs_predicted.png`,
-`outputs/nb04_shap_bar.png`, `outputs/nb04_shap_beeswarm.png`.
+Plots: `figures/nb04_shap_bar.svg` (mean |SHAP|, replotted from the values
+printed by Notebook 04). The actual-vs-predicted scatter (Notebook 03) and
+the SHAP beeswarm (Notebook 04) are embedded in the executed notebooks —
+their underlying per-row predictions / per-sample SHAP values were never
+saved to a file, and the PNGs rendered during the Colab run are not stored
+in this repo, so there is no standalone copy of those two figures.
 
 ## Data
 
@@ -107,7 +111,9 @@ fatigue-corrosion/
 ├── src/
 │   ├── features.py     # clean_raw, add_physics_features — same code as the notebooks
 │   └── __init__.py
-├── outputs/            # verified comparison tables + plots (no .pkl — retrain)
+├── outputs/            # verified comparison tables (no .pkl — retrain)
+├── figures/            # standalone figures (SHAP bar chart as SVG; other
+│                       # plots are embedded in the executed notebooks)
 └── docs/
     ├── model-card.md
     └── REFERENCES.md
