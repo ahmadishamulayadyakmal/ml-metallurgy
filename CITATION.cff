@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite it as below, and cite the SteelProBench dataset (see references)."
+title: "ML Metallurgy — Predicting Steel Yield Strength from Composition"
+type: software
+authors:
+  - family-names: "Akmal"
+    given-names: "Ahmad Ishamul Ayady"
+repository-code: "https://github.com/ahmadishamulayadyakmal/ml-metallurgy"
+license: MIT
+abstract: >-
+  Predict steel yield strength (MPa) from chemical composition and
+  heat-treatment temperatures using open data, evaluated with
+  GroupKFold by DOI and leave-one-family-out splits so that no paper
+  appears in both train and test.
+keywords:
+  - steel
+  - yield strength
+  - materials informatics
+  - machine learning
+  - GroupKFold
+references:
+  - type: dataset
+    title: "SteelProBench"
+    doi: "10.21203/rs.3.rs-9983833/v1"
+    url: "https://www.researchsquare.com/article/rs-9983833/v1"
+    notes: "14,825 DOI-traceable steel records (composition, processing, mechanical properties); Research Square preprint, as listed in docs/REFERENCES.md."
