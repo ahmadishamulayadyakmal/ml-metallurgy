@@ -127,7 +127,10 @@ fatigue-corrosion/
 - **Leave-one-study-out:** train on 25 studies, test on the 26th, for every
   study. The hardest test — it shows *which* studies the model fails on
   (worst: Zhang et al. 2012, RMSE 159 MPa, n=66; Fernandez & Berrocal 2019,
-  RMSE 145 MPa, n=126; best: This Study 2023, RMSE 31 MPa, n=284).
+  RMSE 145 MPa, n=126; lowest RMSE: Apostolopoulos & Matikis 2016,
+  RMSE 21 MPa, n=15, then Chen et al. 2020, RMSE 28 MPa, n=61; among
+  studies with n ≥ 100, This Study 2023 is lowest at RMSE 31 MPa, n=284 —
+  full per-study table in `outputs/nb04_loso_by_study.csv`).
 
 Tuning uses Optuna with a fixed seed (42), optimising GroupKFold RMSE by
 study (not the random split), so tuning cannot exploit study leakage. A
