@@ -1,15 +1,20 @@
 # Corroded Reinforcing Steel — Predicting Residual Yield Strength
 
+> **Location:** this folder was the repository `fatigue-corrosion`; it now lives
+> in `ml-metallurgy/corrosion/` with its commit history. Despite the old name,
+> it uses no fatigue data (the Materials Cloud fatigue dataset is only a roadmap
+> idea). Run every command in this README from inside `corrosion/`.
+
 Predict the **residual engineering yield strength (MPa)** of corroded
 reinforcing steel bars from corrosion damage and bar properties, using open
 data. A materials/structural-engineering project, and the companion
-to the [ML Metallurgy project](https://github.com/ahmadishamulayadyakmal/ml-metallurgy)
+to the [ML Metallurgy project](../README.md)
 (composition → yield strength of new steels). Here the question is the
 opposite end of a structure's life: *how much strength is left after
 corrosion?*
 
 > **Live notebooks:** open any notebook in `notebooks/` with
-> [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ahmadishamulayadyakmal/fatigue-corrosion/blob/main/notebooks/04_Honest_Evaluation_SHAP.ipynb)
+> [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ahmadishamulayadyakmal/ml-metallurgy/blob/main/corrosion/notebooks/04_Honest_Evaluation_SHAP.ipynb)
 > or import it into Kaggle (free CPU is enough — no GPU needed).
 > Replace `ahmadishamulayadyakmal` in the badge link above with your GitHub
 > username if you fork this repo.
@@ -18,9 +23,9 @@ corrosion?*
 
 | Test | Best model | R² | RMSE (MPa) |
 |---|---|---|---|
-| Random 80/20 split (Notebook 03) | XGBoost, untuned | **0.923** | **35.2** |
-| 5-fold GroupKFold by study — no study in train and test | XGBoost, untuned | **0.547** | **81.4** |
-| Leave-one-study-out, tuned XGBoost | XGBoost, Optuna (5 trials) | 0.537 | 82.4 |
+| Random 80/20 split (Notebook 03; n_train 1,082, n_test 271 of 1,353 rows) | XGBoost, untuned | **0.923** | **35.2** |
+| 5-fold GroupKFold by study (1,353 rows, 26 studies) — no study in train and test | XGBoost, untuned | **0.547** | **81.4** |
+| Leave-one-study-out (26 folds, 1,353 rows), tuned XGBoost | XGBoost, Optuna (5 trials) | 0.537 | 82.4 |
 
 The gap between the first and second rows **is the finding**: a random split
 leaks study identity (same lab, grade and protocol in train and test) and
@@ -101,7 +106,7 @@ jupyter notebook notebooks/
 ## Project structure
 
 ```
-fatigue-corrosion/
+corrosion/
 ├── README.md
 ├── requirements.txt
 ├── notebooks/          # 01-04, run in order (executed outputs included)
