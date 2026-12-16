@@ -27,7 +27,7 @@ confidence_score, has_Fe, 6 HT temperatures + `has_*` flags, 4 holding times,
 
 | Test | Best | R² | RMSE |
 |---|---|---|---|
-| Random 80/20 | Random Forest (untuned) | 0.801 | 183 MPa |
+| Random 80/20 (n_test = 2,462 of 12,308; seed 42) | Random Forest (untuned) | 0.801 | 183 MPa |
 | GroupKFold by DOI, 5-fold | LightGBM (tuned) | 0.374 | 321 MPa |
 | LOFO, AHSS hold-out | LightGBM (tuned) | 0.278 | 289 MPa |
 | LOFO, mean across families | — | 0.038 | — |
