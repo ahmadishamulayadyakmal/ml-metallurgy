@@ -15,8 +15,8 @@ composition → mechanical properties, evaluated honestly — not just on a rand
 | Test | Best model | R² | RMSE (MPa) |
 |---|---|---|---|
 | Random 80/20 split (Notebook 06, run of 1 Dec 2026; n_test = 2,462 of 12,308 rows, seed 42) | Random Forest, untuned | **0.801** | **183** |
-| 5-fold GroupKFold by DOI — no paper in train and test | LightGBM, tuned | **0.374** | **321** |
-| Leave-one-family-out, AHSS hold-out | LightGBM, tuned | 0.278 | 289 |
+| 5-fold GroupKFold by DOI (12,308 rows) — no paper in train and test | LightGBM, tuned | **0.374** | **321** |
+| Leave-one-family-out, AHSS hold-out (n = 2,860 rows) | LightGBM, tuned | 0.278 | 289 |
 
 The gap between the first and second rows **is the finding**: a random split
 leaks papers (same DOI in train and test) and flatters the model. GroupKFold
@@ -49,6 +49,15 @@ checkout on CPU with `NB06_TRIALS=5`, `NB06_FOLDS=3`, seed 42, 12,308 rows,
 1,293.5 s. The committed tables and SHAP plots above come from that run;
 the notebook default remains `N_TRIALS=30` for the full search. Exact versions
 are in `outputs/nb06_run_metadata.json`.
+
+## Corrosion chapter (`corrosion/`)
+
+The folder `corrosion/` holds the former repository `fatigue-corrosion` (imported
+with its history). It predicts the residual yield strength of corroded
+reinforcing bars (1,353 tests, 26 studies; GroupKFold-by-study R² 0.547). It is
+a separate project with its own data, notebooks and tests: see
+[`corrosion/README.md`](corrosion/README.md). Its numbers are not comparable
+with the steel-composition numbers on this page.
 
 ## Data
 
@@ -144,6 +153,10 @@ took ~94 minutes on a 1.5-CPU VM; the GPU version with `N_TRIALS = 15`
 is the practical way to run it. See `docs/model-card.md`.
 
 ## Project structure
+
+Besides the tree below, the repo has `scripts/` (data rebuild and a Notebook 04
+check), `tests/`, `corrosion/` (own README, data, notebooks, tests) and a CI
+workflow in `.github/workflows/ci.yml` that runs both parts.
 
 ```
 ml-metallurgy/
