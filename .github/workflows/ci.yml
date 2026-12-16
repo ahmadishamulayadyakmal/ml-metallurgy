@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [steel-yield, corrosion]
+        include:
+          - part: steel-yield
+            workdir: .
+          - part: corrosion
+            workdir: corrosion
+    defaults:
+      run:
+        working-directory: ${{ matrix.workdir }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install (test-only dependencies)
+        run: pip install pandas numpy scikit-learn pytest
+      - name: Unit tests
+        run: python -m pytest -q tests
+      - name: Rebuild SteelProBench data and re-check the Notebook 04 Random Forest R2
+        if: matrix.part == 'steel-yield'
+        run: |
+          python scripts/prepare_data.py
+          python scripts/repro_nb04_rf.py | tee repro.txt
+          grep -q "R2=0.750" repro.txt
+      - name: Notebooks are valid JSON
+        run: python -c "import glob,json; [json.load(open(f,encoding='utf-8')) for f in glob.glob('notebooks/*.ipynb')]; print('ok')"

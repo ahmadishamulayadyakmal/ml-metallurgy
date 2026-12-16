@@ -14,9 +14,9 @@ composition → mechanical properties, evaluated honestly — not just on a rand
 
 | Test | Best model | R² | RMSE (MPa) |
 |---|---|---|---|
-| Random 80/20 split (Notebook 06; Notebook 04's own random split is RF 0.750 / 205 MPa) | Random Forest, untuned | **0.801** | **183** |
-| 5-fold GroupKFold by DOI — no paper in train and test | LightGBM, tuned | **0.374** | **321** |
-| Leave-one-family-out, AHSS hold-out | LightGBM, tuned | 0.278 | 289 |
+| Random 80/20 split (Notebook 06, run of 1 Dec 2026; n_test = 2,462 of 12,308 rows, seed 42) | Random Forest, untuned | **0.801** | **183** |
+| 5-fold GroupKFold by DOI (12,308 rows) — no paper in train and test | LightGBM, tuned | **0.374** | **321** |
+| Leave-one-family-out, AHSS hold-out (n = 2,860 rows) | LightGBM, tuned | 0.278 | 289 |
 
 The gap between the first and second rows **is the finding**: a random split
 leaks papers (same DOI in train and test) and flatters the model. GroupKFold
@@ -32,11 +32,32 @@ Full tables: `outputs/nb06_random_split_comparison.csv`,
 `outputs/nb06_groupcv_comparison.csv`, `outputs/nb06_lofo_comparison.csv`.
 Plots: `outputs/nb06_shap_bar.png`, `outputs/nb06_shap_beeswarm.png`.
 
+**Why other random-split numbers differ (0.750 / 0.778 / 0.785 / 0.801).**
+All four use the same split (`train_test_split(test_size=0.2, random_state=42)`,
+n_train 9,846, n_test 2,462, Random Forest). They differ in the feature set,
+not in the data or the split. Only 0.801 is quoted as the headline.
+
+| R² | Notebook / date | Features | Where |
+|---|---|---|---|
+| 0.750 | 04, 25 Nov (re-checked by `scripts/repro_nb04_rf.py`) | 24 (elements, CE_IIW, total_alloy, 5 process flags) | `outputs/nb04_model_comparison.csv:3`, guide line 31 |
+| 0.778 | 05, 25 Nov (first run, +HT temperatures) | NB04 features + HT temperatures | NB06 cell 5 comment, `docs/STEELPROBENCH_GUIDE.md` (bracket values) |
+| 0.785 | 05, 2 Dec re-run (+HT temperatures) | NB04 features + HT temperatures (the guide says the set grew between 25 Nov and 2 Dec) | executed output of `notebooks/05_HeatTreatment_Temperatures.ipynb` |
+| 0.801 | 06, 1 Dec (headline) | 47 columns (`outputs/nb06_run_metadata.json`) | `outputs/nb06_random_split_comparison.csv:3` |
+
 **Reproduction run (1 Dec 2026):** Notebook 06 was re-executed from a clean
 checkout on CPU with `NB06_TRIALS=5`, `NB06_FOLDS=3`, seed 42, 12,308 rows,
 1,293.5 s. The committed tables and SHAP plots above come from that run;
 the notebook default remains `N_TRIALS=30` for the full search. Exact versions
 are in `outputs/nb06_run_metadata.json`.
+
+## Corrosion chapter (`corrosion/`)
+
+The folder `corrosion/` holds the former repository `fatigue-corrosion` (imported
+with its history). It predicts the residual yield strength of corroded
+reinforcing bars (1,353 tests, 26 studies; GroupKFold-by-study R² 0.547). It is
+a separate project with its own data, notebooks and tests: see
+[`corrosion/README.md`](corrosion/README.md). Its numbers are not comparable
+with the steel-composition numbers on this page.
 
 ## Data
 
@@ -132,6 +153,10 @@ took ~94 minutes on a 1.5-CPU VM; the GPU version with `N_TRIALS = 15`
 is the practical way to run it. See `docs/model-card.md`.
 
 ## Project structure
+
+Besides the tree below, the repo has `scripts/` (data rebuild and a Notebook 04
+check), `tests/`, `corrosion/` (own README, data, notebooks, tests) and a CI
+workflow in `.github/workflows/ci.yml` that runs both parts.
 
 ```
 ml-metallurgy/

@@ -15,7 +15,12 @@ https://www.researchsquare.com/article/rs-9983833/v1
 Original repository: https://github.com/Chengyiao0730/steelprobench
 (`dataset.zip` → `dataset.csv`, 14,825 rows × 48 cols)
 
-MatBench Steels (312 rows, Notebooks 01–03) is loaded directly in code:
+MatBench Steels (312 rows, Notebooks 01–03) is loaded directly in code, so this
+repo does not store the file. The sibling repos pin the upstream MatBench file
+`matbench_steels.json.gz` (8,836 bytes) at SHA-256
+`473bc4957b2ea5e6465aef84bc29bb48ac34db27d69ea4ec5f508745c6fae252`
+(`reproducible-steel-models/data/SOURCES.md`). This repo has not checked that
+matminer's cached copy has that hash, so the pin is a reference, not a proof:
 ```python
 from matminer.datasets import load_dataset
 df = load_dataset('matbench_steels')
