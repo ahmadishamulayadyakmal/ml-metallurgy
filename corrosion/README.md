@@ -16,8 +16,6 @@ corrosion?*
 > **Live notebooks:** open any notebook in `notebooks/` with
 > [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ahmadishamulayadyakmal/ml-metallurgy/blob/main/corrosion/notebooks/04_Honest_Evaluation_SHAP.ipynb)
 > or import it into Kaggle (free CPU is enough — no GPU needed).
-> Replace `ahmadishamulayadyakmal` in the badge link above with your GitHub
-> username if you fork this repo.
 
 ## Results at a glance
 
