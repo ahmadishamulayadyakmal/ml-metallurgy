@@ -15,7 +15,7 @@ composition → mechanical properties, evaluated honestly — not just on a rand
 | Test | Best model | R² | RMSE (MPa) |
 |---|---|---|---|
 | Random 80/20 split (Notebook 06, run of 1 Dec 2026; n_test = 2,462 of 12,308 rows, seed 42) | Random Forest, untuned | **0.801** | **183** |
-| 5-fold GroupKFold by DOI (12,308 rows) — no paper in train and test | LightGBM, tuned | **0.374** | **321** |
+| 5-fold GroupKFold by DOI (12,308 rows) — no paper in train and test | LightGBM, tuned | **0.373** | **321** |
 | Leave-one-family-out, AHSS hold-out (n = 2,860 rows) | LightGBM, tuned | 0.278 | 289 |
 
 The gap between the first and second rows **is the finding**: a random split
@@ -208,7 +208,7 @@ Optuna hyperparameters — an earlier version silently ignored them.
       end-to-end 29 Nov 2026; re-executed 2 Dec 2026 (2,779 s / 46 min, all
       cells passed). Honest result: physics features did not beat the Notebook
       06 yield baselines (re-run: best yield GroupCV HistGB 0.368 / 322.0 MPa,
-      LightGBM 0.364 / 322.6 MPa, vs Notebook 06 LightGBM 0.374 / 321 MPa);
+      LightGBM 0.364 / 322.6 MPa, vs Notebook 06 LightGBM 0.373 / 321 MPa);
       confidence filtering did not help honest validation either.
 - [x] Notebook 07b — per-family data audit + cleaning rules (822 of 12,308 rows
       dropped: non-steels, C > 2.5 wt%, all-zero compositions, exact duplicates) —

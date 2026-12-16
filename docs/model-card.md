@@ -28,12 +28,12 @@ confidence_score, has_Fe, 6 HT temperatures + `has_*` flags, 4 holding times,
 | Test | Best | R² | RMSE |
 |---|---|---|---|
 | Random 80/20 (n_test = 2,462 of 12,308; seed 42) | Random Forest (untuned) | 0.801 | 183 MPa |
-| GroupKFold by DOI, 5-fold | LightGBM (tuned) | 0.374 | 321 MPa |
+| GroupKFold by DOI, 5-fold | LightGBM (tuned) | 0.373 | 321 MPa |
 | LOFO, AHSS hold-out | LightGBM (tuned) | 0.278 | 289 MPa |
 | LOFO, mean across families | — | 0.038 | — |
 
 Tuning for GroupKFold improves the honest metric slightly (untuned RF
-GroupCV R² 0.329 → tuned LightGBM 0.374) but worsens the random split
+GroupCV R² 0.329 → tuned LightGBM 0.373) but worsens the random split
 (e.g. tuned XGBoost RMSE 265 MPa vs untuned 190 MPa). That trade-off is
 expected: tuning for cross-paper generalisation sacrifices within-paper fit.
 
