@@ -164,6 +164,8 @@ def fig_corrosion_gap():
 def fig_corrosion_loso():
     d = pd.read_csv(COUT / "nb04_loso_by_study.csv", encoding="utf-8").sort_values("RMSE_MPa")
     assert d.n.sum() == 1353 and len(d) == 26
+    # "This Study (2023)" is the database's own label for the Matthews et al. (2024) program (corrosion/docs/REFERENCES.md)
+    d["study"] = d.study.replace({"This Study (2023)": "Matthews et al. (2024)"})
     info = json.load(open(COUT / "nb04_best_model_info.json"))
     loso = info["loso"]["RMSE_MPa"]
     near(info["loso"]["R2"], 0.537, 5e-4)
