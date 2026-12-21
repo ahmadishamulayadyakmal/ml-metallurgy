@@ -35,5 +35,10 @@ jobs:
           python scripts/prepare_data.py
           python scripts/repro_nb04_rf.py | tee repro.txt
           grep -q "R2=0.750" repro.txt
+      - name: Rebuild the README figures (asserts the plotted numbers)
+        if: matrix.part == 'steel-yield'
+        run: |
+          pip install matplotlib
+          python figures/make_figures.py
       - name: Notebooks are valid JSON
         run: python -c "import glob,json; [json.load(open(f,encoding='utf-8')) for f in glob.glob('notebooks/*.ipynb')]; print('ok')"
