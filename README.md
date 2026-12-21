@@ -48,6 +48,41 @@ checkout on CPU with `NB06_TRIALS=5`, `NB06_FOLDS=3`, seed 42, 12,308 rows,
 the notebook default remains `N_TRIALS=30` for the full search. Exact versions
 are in `outputs/nb06_run_metadata.json`.
 
+### Figures
+
+Regenerate with `python figures/make_figures.py` (needs `pandas`, `numpy`, `matplotlib`; reads only the tables in `outputs/` and `corrosion/outputs/`). PNG (600 dpi) is in `figures/png/`, vector PDF in `figures/pdf/`.
+
+**Fig. 1.** ![Fig. 1](figures/png/fig1_random_vs_grouped_cv.png)
+Steel yield strength, 12,308 rows (Notebook 06). Blue: one random 80/20 split (n_test = 2,462, seed 42). Red: 5-fold GroupKFold by DOI, mean ± SD over folds.
+*Reading:* every model loses 0.2 to 0.5 in R² once whole papers are held out; the models are within one SD of each other (0.33 to 0.37).
+
+**Fig. 2.** ![Fig. 2](figures/png/fig2_leave_one_family_out.png)
+Leave-one-family-out hold-out R² per steel family (Notebook 06; n is the size of the held-out family).
+*Reading:* stainless steels (0.10 to 0.18) and Tool & Special Steels (negative R²) are the hardest families to predict from the other families.
+
+**Fig. 3.** ![Fig. 3](figures/png/fig3_subfamily_feature.png)
+GroupKFold (5 folds) by DOI with and without the sub-family feature (Notebook 07c; yield n = 11,486, tensile n = 9,870 rows), mean ± SD.
+*Reading:* adding the sub-family feature changes R² by at most about 0.01, well inside the fold SD.
+
+**Fig. 4.** ![Fig. 4](figures/png/fig4_train_without_fe_based.png)
+XGBoost yield-strength GroupKFold R² on three test subsets, trained with or without the Fe-based rows (Notebook 07d), mean ± SD.
+*Reading:* dropping the Fe-based rows lowers R² slightly on every subset; the largest drop is on the Fe-based rows themselves, where the SD is also largest (n = 1,574).
+
+**Fig. 5.** ![Fig. 5](figures/png/fig5_corrosion_random_vs_grouped.png)
+Corroded rebar, 1,353 tests from 26 studies. Random 80/20 split (n_test = 271, Notebook 03) versus 5-fold GroupKFold by study (Notebook 04).
+*Reading:* a random split gives R² 0.87 to 0.92; holding out whole studies gives 0.13 (Ridge) to 0.55 (XGBoost).
+
+**Fig. 6.** ![Fig. 6](figures/png/fig6_corrosion_leave_one_study_out.png)
+Leave-one-study-out RMSE for each of the 26 studies (Notebook 04; n is the number of tests in the held-out study). Dashed line: RMSE of the tuned XGBoost over all 26 folds (82.4 MPa).
+*Reading:* error varies by a factor of seven between studies (21 to 159 MPa).
+
+**Caveats for these figures.**
+- Fig. 1 random-split bars come from a single split and have no spread; the GroupKFold bars are tuned with 5 Optuna trials and 3 tuning folds (Notebook 06 run of 1 Dec 2026), so differences between models are not significant.
+- Fig. 3 and Fig. 4 use Notebook 07 tables (cleaned data, 11,486 rows, XGBoost for Fig. 4 only); they are not comparable with the 12,308-row numbers in Fig. 1.
+- Fig. 2 shows each family held out once; the Tool & Special Steels colour scale is clipped at the legend limit, the printed number is exact.
+- Fig. 5 mixes two notebooks: Notebook 03 (untuned, random split) and Notebook 04 (untuned, GroupKFold).
+- No parity plot, residual plot or feature-importance figure is included: per-row predictions and SHAP values were never saved to a file (see `corrosion/README.md`), and `outputs/nb06_shap_bar.png` is an existing image, not redrawn here.
+
 ## Corrosion chapter (`corrosion/`)
 
 The folder `corrosion/` holds the former repository `fatigue-corrosion` (imported
